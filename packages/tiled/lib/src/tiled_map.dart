@@ -247,7 +247,7 @@ class TiledMap {
             (tileset) =>
                 [tileset.image, ...tileset.tiles.map((tile) => tile.image)],
           )
-          .whereNotNull()
+          .nonNulls
           .toList();
     }
 
