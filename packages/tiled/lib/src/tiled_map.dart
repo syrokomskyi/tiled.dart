@@ -1,4 +1,4 @@
-part of tiled;
+part of '../tiled.dart';
 
 /// Below is Tiled's documentation about how this structure is represented
 /// on XML files:
@@ -51,10 +51,11 @@ part of tiled;
 ///
 /// The staggered orientation refers to an isometric map using staggered axes.
 ///
-/// Can contain at most one: <properties>
+/// Can contain at most one: `<properties>`
 ///
-/// Can contain any number: <tileset>, <layer>, <objectgroup>, <imagelayer>,
-/// <group> (since 1.0), <editorsettings> (since 1.3)
+/// Can contain any number: `<tileset>`, `<layer>`, `<objectgroup>`,
+/// `<imagelayer>`,
+/// `<group>` (since 1.0), `<editorsettings>` (since 1.3)
 class TiledMap {
   TileMapType type;
   String version;

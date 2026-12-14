@@ -1,9 +1,9 @@
-part of tiled;
+part of '../../tiled.dart';
 
 /// Below is Tiled's documentation about how this structure is represented
 /// on XML files:
 ///
-/// <property>
+/// `<property>`
 /// * name: The name of the property.
 /// * type: The type of the property.
 ///   Can be string (default), int, float, bool, color, file or object

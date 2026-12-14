@@ -1,4 +1,4 @@
-library tiled;
+library;
 
 import 'dart:collection';
 import 'dart:convert';
