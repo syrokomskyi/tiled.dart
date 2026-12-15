@@ -60,12 +60,23 @@ class JsonParser extends Parser {
 
   @override
   List<Parser> getChildren(String name) {
-    if (json[name] == null) {
+    final value = json[name];
+    if (value == null) {
       return [];
     }
-    return (json[name] as List<dynamic>)
-        .map((dynamic e) => JsonParser(e as Map<String, dynamic>))
-        .toList();
+    if (value is Map<String, dynamic>) {
+      return [JsonParser(value)];
+    }
+    if (value is List<dynamic>) {
+      return value
+          .map((dynamic e) => JsonParser(e as Map<String, dynamic>))
+          .toList();
+    }
+    throw ParsingException(
+      name,
+      value.toString(),
+      'JSON child must be an object or an array of objects',
+    );
   }
 
   @override
@@ -77,7 +88,7 @@ class JsonParser extends Parser {
   }
 
   List<int> getIntList(String name) {
-    return json[name] as List<int>;
+    return (json[name] as List<dynamic>).cast<int>();
   }
 }
 

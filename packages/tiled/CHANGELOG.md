@@ -1,3 +1,8 @@
+## Unreleased
+
+- Fixed TMX/JSON parsing for tilesets, finite layer data, objects, images, text attributes, terrain, Wang data, groups, and generated atlas rectangles.
+- Materialized the package README so published archives are self-contained.
+
 ## 0.10.2
 
  - **FIX**: `ObjectAlignment` enum names ([#74](https://github.com/flame-engine/tiled.dart/issues/74)). ([628f1f6c](https://github.com/flame-engine/tiled.dart/commit/628f1f6cc89f6dd9b0a9cadcdd619549cf180e35))

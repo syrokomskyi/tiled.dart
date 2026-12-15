@@ -54,3 +54,20 @@ class TiledImage {
   @override
   int get hashCode => source.hashCode;
 }
+
+TiledImage? _parseTiledImage(Parser parser) {
+  return parser.formatSpecificParsing(
+    (json) {
+      final source = json.getStringOrNull('image');
+      if (source == null) {
+        return null;
+      }
+      return TiledImage(
+        source: source,
+        width: json.getIntOrNull('imagewidth'),
+        height: json.getIntOrNull('imageheight'),
+      );
+    },
+    (xml) => xml.getSingleChildOrNullAs('image', TiledImage.parse),
+  );
+}

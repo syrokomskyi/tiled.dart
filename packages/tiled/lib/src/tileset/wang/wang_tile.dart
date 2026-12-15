@@ -40,8 +40,11 @@ class WangTile {
           wangId: parseWangIds(
             parser.formatSpecificParsing(
               (json) => json.getIntList('wangid'),
-              (xml) =>
-                  xml.getString('wangid').split(',').map(int.parse).toList(),
+              (xml) => xml
+                  .getString('wangid')
+                  .split(',')
+                  .map(_parseWangIdPart)
+                  .toList(),
             ),
           ),
           hFlip: parser.getBool('hflip', defaults: false),
@@ -50,14 +53,19 @@ class WangTile {
         );
 
   static List<int> parseWangIds(List<int> value) {
-    final bytes = Uint8List.fromList(value);
-    final dv = ByteData.view(bytes.buffer);
-    final uint32 = <int>[];
-    for (var i = 0; i < value.length; ++i) {
-      if (i % 4 == 0) {
-        uint32.add(dv.getUint32(i, Endian.little));
-      }
+    if (value.length != 1) {
+      return List.of(value);
     }
-    return uint32;
+
+    final legacyId = value.single;
+    return List.generate(8, (index) => (legacyId >> (index * 4)) & 0xF);
+  }
+
+  static int _parseWangIdPart(String part) {
+    final value = part.trim();
+    if (value.startsWith('0x') || value.startsWith('0X')) {
+      return int.parse(value.substring(2), radix: 16);
+    }
+    return int.parse(value);
   }
 }

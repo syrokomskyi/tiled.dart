@@ -101,6 +101,8 @@ class Tileset {
           columns,
           tileWidth,
           tileHeight,
+          margin,
+          spacing,
         ) {
     tileCount = this.tiles.length;
   }
@@ -124,12 +126,19 @@ class Tileset {
     final type = parser.getTilesetType('type', defaults: TilesetType.tileset);
     final version = parser.getString('version', defaults: '1.0');
 
-    final image = parser.getSingleChildOrNullAs('image', TiledImage.parse);
+    final image = _parseTiledImage(parser);
     final grid = parser.getSingleChildOrNullAs('grid', Grid.parse);
     final tileOffset =
         parser.getSingleChildOrNullAs('tileoffset', TileOffset.parse);
     final properties = parser.getProperties();
-    final terrains = parser.getChildrenAs('terrains', Terrain.parse);
+    final terrains = parser.formatSpecificParsing(
+      (json) => json.getChildrenAs('terrains', Terrain.parse),
+      (xml) =>
+          xml
+              .getSingleChildOrNull('terraintypes')
+              ?.getChildrenAs('terrain', Terrain.parse) ??
+          [],
+    );
     final tiles = parser.formatSpecificParsing(
       (json) => json.getChildrenAs('tiles', Tile.parse),
       (xml) => xml.getChildrenAs('tile', Tile.parse),
@@ -228,6 +237,8 @@ class Tileset {
     int? columns,
     int? tileWidth,
     int? tileHeight,
+    int margin,
+    int spacing,
   ) {
     final tiles = <Tile>[];
 
@@ -238,8 +249,8 @@ class Tileset {
           columns != 0 &&
           tileWidth != null &&
           tileHeight != null) {
-        final x = (i % columns) * tileWidth;
-        final y = i ~/ columns * tileHeight;
+        final x = margin + (i % columns) * (tileWidth + spacing);
+        final y = margin + (i ~/ columns) * (tileHeight + spacing);
 
         imageRect = Rect.fromLTWH(
           x.toDouble(),
@@ -258,6 +269,7 @@ class Tileset {
       if (tile.localId >= tiles.length) {
         tiles.add(tile);
       } else {
+        tile.imageRect ??= tiles[tile.localId].imageRect;
         tiles[tile.localId] = tile;
       }
     }

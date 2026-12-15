@@ -118,15 +118,20 @@ class TiledObject {
     );
 
     final ellipse = parser.formatSpecificParsing(
-      (json) => json.getBool('ellipse'),
+      (json) => json.getBool('ellipse', defaults: false),
       (xml) => xml.getChildren('ellipse').isNotEmpty,
     );
     final point = parser.formatSpecificParsing(
-      (json) => json.getBool('point'),
+      (json) => json.getBool('point', defaults: false),
       (xml) => xml.getChildren('point').isNotEmpty,
     );
     final text = parser.getSingleChildOrNullAs('text', Text.parse);
-    final template = parser.getSingleChildOrNullAs('template', Template.parse);
+    final template = parser.formatSpecificParsing(
+      // JSON stores template as an external-file reference string, not as an
+      // embedded template object.
+      (json) => null,
+      (xml) => xml.getSingleChildOrNullAs('template', Template.parse),
+    );
     final properties = parser.getProperties();
 
     final polygon = parsePointList(parser, 'polygon');

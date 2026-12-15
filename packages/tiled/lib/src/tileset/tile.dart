@@ -60,19 +60,9 @@ class Tile {
               parser.getStringOrNull('class') ?? parser.getStringOrNull('type'),
 
           probability: parser.getDouble('probability', defaults: 0),
-          terrain: parser
-                  .getStringOrNull('terrain')
-                  ?.split(',')
-                  .map((str) => str.isEmpty ? null : int.parse(str))
-                  .toList() ??
-              [],
-          image: parser.getSingleChildOrNullAs('image', TiledImage.parse),
-          imageRect: Rect.fromLTWH(
-            parser.getDoubleOrNull('x') ?? 0,
-            parser.getDoubleOrNull('y') ?? 0,
-            parser.getDoubleOrNull('width') ?? 0,
-            parser.getDoubleOrNull('height') ?? 0,
-          ),
+          terrain: _parseTileTerrain(parser),
+          image: _parseTiledImage(parser),
+          imageRect: _parseTileImageRect(parser),
           objectGroup:
               parser.getSingleChildOrNullAs('objectgroup', Layer.parse),
           animation: parser.formatSpecificParsing(
@@ -85,4 +75,38 @@ class Tile {
           ),
           properties: parser.getProperties(),
         );
+}
+
+List<int?> _parseTileTerrain(Parser parser) {
+  return parser.formatSpecificParsing(
+    (json) {
+      final terrain = json.json['terrain'];
+      if (terrain is! List<dynamic>) {
+        return <int?>[];
+      }
+      return terrain
+          .map<int?>((value) => value == null ? null : (value as num).toInt())
+          .toList();
+    },
+    (xml) =>
+        xml
+            .getStringOrNull('terrain')
+            ?.split(',')
+            .map((str) => str.isEmpty ? null : int.parse(str))
+            .toList() ??
+        [],
+  );
+}
+
+Rect? _parseTileImageRect(Parser parser) {
+  final x = parser.getDoubleOrNull('x');
+  final y = parser.getDoubleOrNull('y');
+  final width = parser.getDoubleOrNull('width');
+  final height = parser.getDoubleOrNull('height');
+
+  if (x == null && y == null && width == null && height == null) {
+    return null;
+  }
+
+  return Rect.fromLTWH(x ?? 0, y ?? 0, width ?? 0, height ?? 0);
 }

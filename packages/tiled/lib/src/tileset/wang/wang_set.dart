@@ -18,6 +18,7 @@ part of '../../../tiled.dart';
 class WangSet {
   String name;
   int tile;
+  List<WangColor> colors;
   List<WangColor> cornerColors;
   List<WangColor> edgeColors;
   List<WangTile> wangTiles;
@@ -26,6 +27,7 @@ class WangSet {
   WangSet({
     required this.name,
     required this.tile,
+    this.colors = const [],
     this.cornerColors = const [],
     this.edgeColors = const [],
     this.wangTiles = const [],
@@ -33,24 +35,74 @@ class WangSet {
   });
 
   factory WangSet.parse(Parser parser) {
-    final colors = parser.formatSpecificParsing(
-      (json) => [
-        json.getChildrenAs('cornercolors', WangColor.parse),
-        json.getChildrenAs('edgecolors', WangColor.parse),
-      ],
+    final parsedColors = parser.formatSpecificParsing(
+      (json) {
+        final modernColors = json.getChildrenAs('colors', WangColor.parse);
+        final cornerColors = json.getChildrenAs(
+          'cornercolors',
+          WangColor.parse,
+        );
+        final edgeColors = json.getChildrenAs('edgecolors', WangColor.parse);
+        return _WangSetColors(
+          colors: [...modernColors, ...cornerColors, ...edgeColors],
+          cornerColors: cornerColors,
+          edgeColors: edgeColors,
+        );
+      },
       (xml) {
-        final isCorner = xml.getString('type') == 'corner';
-        final colors = xml.getChildrenAs('wangcolor', WangColor.parse);
-        return isCorner ? [colors, <WangColor>[]] : [<WangColor>[], colors];
+        final modernColors = xml.getChildrenAs('wangcolor', WangColor.parse);
+        final legacyCornerColors = xml.getChildrenAs(
+          'wangcornercolor',
+          WangColor.parse,
+        );
+        final legacyEdgeColors = xml.getChildrenAs(
+          'wangedgecolor',
+          WangColor.parse,
+        );
+        final type = xml.getStringOrNull('type');
+        final isCorner = type == 'corner';
+        final isEdge = type == 'edge';
+
+        return _WangSetColors(
+          colors: [
+            ...modernColors,
+            ...legacyCornerColors,
+            ...legacyEdgeColors,
+          ],
+          cornerColors: [
+            if (isCorner) ...modernColors,
+            ...legacyCornerColors,
+          ],
+          edgeColors: [
+            if (isEdge) ...modernColors,
+            ...legacyEdgeColors,
+          ],
+        );
       },
     );
     return WangSet(
       name: parser.getString('name'),
       tile: parser.getInt('tile'),
-      cornerColors: colors[0],
-      edgeColors: colors[1],
-      wangTiles: parser.getChildrenAs('wangtiles', WangTile.parse),
+      colors: parsedColors.colors,
+      cornerColors: parsedColors.cornerColors,
+      edgeColors: parsedColors.edgeColors,
+      wangTiles: parser.formatSpecificParsing(
+        (json) => json.getChildrenAs('wangtiles', WangTile.parse),
+        (xml) => xml.getChildrenAs('wangtile', WangTile.parse),
+      ),
       properties: parser.getProperties(),
     );
   }
+}
+
+class _WangSetColors {
+  final List<WangColor> colors;
+  final List<WangColor> cornerColors;
+  final List<WangColor> edgeColors;
+
+  const _WangSetColors({
+    required this.colors,
+    required this.cornerColors,
+    required this.edgeColors,
+  });
 }

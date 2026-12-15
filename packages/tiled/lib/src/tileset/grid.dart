@@ -27,6 +27,9 @@ class Grid {
       : this(
           width: parser.getInt('width'),
           height: parser.getInt('height'),
-          orientation: parser.getGridOrientation('orientation'),
+          orientation: parser.getGridOrientation(
+            'orientation',
+            defaults: GridOrientation.orthogonal,
+          ),
         );
 }

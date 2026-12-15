@@ -23,7 +23,7 @@ class Terrain {
   Terrain.parse(Parser parser)
       : this(
           name: parser.getString('name'),
-          tile: parser.getInt('name'),
+          tile: parser.getInt('tile'),
           properties: parser.getProperties(),
         );
 }

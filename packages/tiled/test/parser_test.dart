@@ -27,7 +27,16 @@ void main() {
     const wrongXml = '<xml></xml>';
     expect(
       () => TileMapParser.parseTmx(wrongXml),
-      throwsA('XML is not in TMX format'),
+      throwsA(
+        isA<ParsingException>()
+            .having((error) => error.name, 'name', 'map')
+            .having((error) => error.valueFound, 'valueFound', 'xml')
+            .having(
+              (error) => error.reason,
+              'reason',
+              'XML is not in TMX format',
+            ),
+      ),
     );
   });
 

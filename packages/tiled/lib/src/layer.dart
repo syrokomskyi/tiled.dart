@@ -153,9 +153,12 @@ abstract class Layer {
         Chunk parseChunk(Parser e) => Chunk.parse(e, encoding, compression);
         final chunks = parser.getChildrenAs('chunks', parseChunk) +
             (dataNode?.getChildrenAs('chunk', parseChunk) ?? []);
-        final data = dataNode != null
-            ? parseLayerData(dataNode, encoding, compression)
-            : null;
+        final data = parser.formatSpecificParsing(
+          (json) => parseLayerData(json, encoding, compression),
+          (xml) => dataNode != null
+              ? parseLayerData(dataNode, encoding, compression)
+              : null,
+        );
         layer = TileLayer(
           id: id,
           name: name,
@@ -189,7 +192,10 @@ abstract class Layer {
             parser.getString('color', defaults: ObjectGroup.defaultColorHex);
         final color =
             parser.getColor('color', defaults: ObjectGroup.defaultColor);
-        final objects = parser.getChildrenAs('object', TiledObject.parse);
+        final objects = parser.formatSpecificParsing(
+          (json) => json.getChildrenAs('objects', TiledObject.parse),
+          (xml) => xml.getChildrenAs('object', TiledObject.parse),
+        );
         layer = ObjectGroup(
           id: id,
           name: name,
@@ -215,7 +221,7 @@ abstract class Layer {
       case LayerType.imageLayer:
         final transparentColorHex = parser.getStringOrNull('transparentcolor');
         final transparentColor = parser.getColorOrNull('transparentcolor');
-        final image = parser.getSingleChildAs('image', TiledImage.parse);
+        final image = _parseTiledImage(parser) ?? const TiledImage();
         final repeatX = parser.getBool('repeatx', defaults: false);
         final repeatY = parser.getBool('repeaty', defaults: false);
         layer = ImageLayer(
@@ -290,6 +296,12 @@ abstract class Layer {
     final dynamic data = parser.formatSpecificParsing<dynamic>(
       (json) => json.json['data'],
       (xml) {
+        final tileChildren = xml.getChildren('tile');
+        if (tileChildren.isNotEmpty) {
+          return tileChildren
+              .map((tile) => tile.getInt('gid', defaults: 0))
+              .toList();
+        }
         if (xml.element.children.length != 1) {
           return null;
         }
@@ -416,7 +428,7 @@ class TileLayer extends Layer {
 
 class ObjectGroup extends Layer {
   static const defaultColor = Color.fromARGB(255, 160, 160, 164);
-  static const defaultColorHex = '%a0a0a4';
+  static const defaultColorHex = '#a0a0a4';
 
   /// topdown (default) or index (indexOrder).
   DrawOrder drawOrder;
@@ -531,6 +543,6 @@ class Group extends Layer {
     super.visible,
     super.properties,
   }) : super(
-          type: LayerType.imageLayer,
+          type: LayerType.group,
         );
 }

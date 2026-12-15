@@ -13,7 +13,11 @@ class TileMapParser {
   static TiledMap parseTmx(String xml, {List<TsxProvider>? tsxList}) {
     final xmlElement = XmlDocument.parse(xml).rootElement;
     if (xmlElement.name.local != 'map') {
-      throw 'XML is not in TMX format';
+      throw ParsingException(
+        'map',
+        xmlElement.name.local,
+        'XML is not in TMX format',
+      );
     }
     final parser = XmlParser(xmlElement);
     return TiledMap.parse(parser, tsxList: tsxList);

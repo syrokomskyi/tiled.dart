@@ -294,11 +294,18 @@ class TiledMap {
   TiledObject? objectById(int id) {
     if (_cachedObjects == null) {
       _cachedObjects = {};
-      layers.whereType<ObjectGroup>().forEach((objectGroup) {
-        for (final object in objectGroup.objects) {
-          _cachedObjects![object.id] = object;
+
+      void collectObjects(Layer layer) {
+        if (layer is ObjectGroup) {
+          for (final object in layer.objects) {
+            _cachedObjects![object.id] = object;
+          }
+        } else if (layer is Group) {
+          layer.layers.forEach(collectObjects);
         }
-      });
+      }
+
+      layers.forEach(collectObjects);
     }
 
     return _cachedObjects?[id];
@@ -334,22 +341,24 @@ class TiledMap {
     final version = parser.getString('version', defaults: '1.0');
     final width = parser.getInt('width');
 
-    final tilesets = parser.getChildrenAs(
-      'tileset',
-      (tilesetData) {
-        final tilesetSource = tilesetData.getStringOrNull('source');
-        if (tilesetSource == null || tsxList == null) {
-          return Tileset.parse(tilesetData);
-        }
-        final matchingTsx = tsxList.where(
-          (tsx) => tsx.filename == tilesetSource,
-        );
+    Tileset parseTileset(Parser tilesetData) {
+      final tilesetSource = tilesetData.getStringOrNull('source');
+      if (tilesetSource == null || tsxList == null) {
+        return Tileset.parse(tilesetData);
+      }
+      final matchingTsx = tsxList.where(
+        (tsx) => tsx.filename == tilesetSource,
+      );
 
-        return Tileset.parse(
-          tilesetData,
-          tsx: matchingTsx.isNotEmpty ? matchingTsx.first : null,
-        );
-      },
+      return Tileset.parse(
+        tilesetData,
+        tsx: matchingTsx.isNotEmpty ? matchingTsx.first : null,
+      );
+    }
+
+    final tilesets = parser.formatSpecificParsing(
+      (json) => json.getChildrenAs('tilesets', parseTileset),
+      (xml) => xml.getChildrenAs('tileset', parseTileset),
     );
     final layers = Layer.parseLayers(parser);
     final properties = parser.getProperties();

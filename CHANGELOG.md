@@ -6,6 +6,8 @@ See [Conventional Commits](https://conventionalcommits.org) for commit guideline
 ## Unreleased
 
 - Raised the sdk constraint to Dart 3 for APIs in use.
+- Fixed TMX/JSON parsing for tilesets, finite layer data, objects, images, text attributes, terrain, Wang data, groups, and generated atlas rectangles.
+- Materialized the package README so published archives are self-contained.
 
 ## 2023-12-10
 
