@@ -249,9 +249,9 @@ void main() {
       });
 
       test('has the right text object with ID 5', () {
-        final textObject = (og as ObjectGroup)
-            .objects
-            .firstWhereOrNull((element) => element.id == 5);
+        final textObject = (og as ObjectGroup).objects.firstWhereOrNull(
+          (element) => element.id == 5,
+        );
         final text = textObject?.text;
         expect(text?.wrap, equals(true));
         expect(text?.text, equals('Hello World'));
@@ -323,15 +323,15 @@ void main() {
       return File('./test/fixtures/external_tileset_map.tmx')
           .readAsString()
           .then((xml) {
-        final map = TileMapParser.parseTmx(
-          xml,
-          tsxList: [CustomTsxProvider.parse('tileid_over_tilecount.tsx')],
-        );
-        expect(map.tilesets[0].tileCount, 137);
-        final tile = map.tileByGid(1)!;
-        expect(tile.localId, 0);
-        expect(tile.type, 'first_tile');
-      });
+            final map = TileMapParser.parseTmx(
+              xml,
+              tsxList: [CustomTsxProvider.parse('tileid_over_tilecount.tsx')],
+            );
+            expect(map.tilesets[0].tileCount, 137);
+            final tile = map.tileByGid(1)!;
+            expect(tile.localId, 0);
+            expect(tile.type, 'first_tile');
+          });
     });
   });
 
@@ -368,22 +368,22 @@ void main() {
       return File('./test/fixtures/map_with_multiple_tilesets.tmx')
           .readAsString()
           .then((xml) {
-        final tilemapXml = XmlDocument.parse(xml).rootElement;
-        final tsxSourcePaths = tilemapXml.children
-            .whereType<XmlElement>()
-            .where((element) => element.name.local == 'tileset')
-            .map((tsx) => tsx.getAttribute('source'));
+            final tilemapXml = XmlDocument.parse(xml).rootElement;
+            final tsxSourcePaths = tilemapXml.children
+                .whereType<XmlElement>()
+                .where((element) => element.name.local == 'tileset')
+                .map((tsx) => tsx.getAttribute('source'));
 
-        final tsxProviders = tsxSourcePaths
-            .where((key) => key != null)
-            .map((key) => CustomTsxProvider.parse(key!));
+            final tsxProviders = tsxSourcePaths
+                .where((key) => key != null)
+                .map((key) => CustomTsxProvider.parse(key!));
 
-        map = TileMapParser.parseTmx(
-          xml,
-          tsxList: tsxProviders.isEmpty ? null : tsxProviders.toList(),
-        );
-        return;
-      });
+            map = TileMapParser.parseTmx(
+              xml,
+              tsxList: tsxProviders.isEmpty ? null : tsxProviders.toList(),
+            );
+            return;
+          });
     });
     test(
       'correct number of tilests',

@@ -117,9 +117,11 @@ void expectLayersEquivalent(List<Layer> actual, List<Layer> expected) {
       expect(actualLayer.drawOrder, expectedLayer.drawOrder);
       expect(actualLayer.colorHex, expectedLayer.colorHex);
       expect(actualLayer.objects, hasLength(expectedLayer.objects.length));
-      for (var objectIndex = 0;
-          objectIndex < expectedLayer.objects.length;
-          ++objectIndex) {
+      for (
+        var objectIndex = 0;
+        objectIndex < expectedLayer.objects.length;
+        ++objectIndex
+      ) {
         expectObjectsEquivalent(
           actualLayer.objects[objectIndex],
           expectedLayer.objects[objectIndex],
@@ -226,8 +228,9 @@ void main() {
     });
 
     test('terrain definitions survive TMX parsing', () {
-      final tileset =
-          parseTmxFixture('map_with_empty_terrains.tmx').tilesets.single;
+      final tileset = parseTmxFixture('map_with_empty_terrains.tmx')
+          .tilesets
+          .single;
 
       expect(tileset.terrains.map((terrain) => terrain.name), [
         'test bright',

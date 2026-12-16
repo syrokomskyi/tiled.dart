@@ -35,22 +35,22 @@ class WangTile {
   });
 
   WangTile.parse(Parser parser)
-      : this(
-          tileId: parser.getInt('tileid'),
-          wangId: parseWangIds(
-            parser.formatSpecificParsing(
-              (json) => json.getIntList('wangid'),
-              (xml) => xml
-                  .getString('wangid')
-                  .split(',')
-                  .map(_parseWangIdPart)
-                  .toList(),
-            ),
+    : this(
+        tileId: parser.getInt('tileid'),
+        wangId: parseWangIds(
+          parser.formatSpecificParsing(
+            (json) => json.getIntList('wangid'),
+            (xml) => xml
+                .getString('wangid')
+                .split(',')
+                .map(_parseWangIdPart)
+                .toList(),
           ),
-          hFlip: parser.getBool('hflip', defaults: false),
-          vFlip: parser.getBool('vflip', defaults: false),
-          dFlip: parser.getBool('dflip', defaults: false),
-        );
+        ),
+        hFlip: parser.getBool('hflip', defaults: false),
+        vFlip: parser.getBool('vflip', defaults: false),
+        dFlip: parser.getBool('dflip', defaults: false),
+      );
 
   static List<int> parseWangIds(List<int> value) {
     if (value.length != 1) {

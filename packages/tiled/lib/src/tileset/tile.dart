@@ -52,29 +52,27 @@ class Tile {
   String? get class_ => type;
 
   Tile.parse(Parser parser)
-      : this(
-          localId: parser.getInt('id'),
+    : this(
+        localId: parser.getInt('id'),
 
-          /// Tiled 1.9 "type" has been moved to "class"
-          type:
-              parser.getStringOrNull('class') ?? parser.getStringOrNull('type'),
+        /// Tiled 1.9 "type" has been moved to "class"
+        type: parser.getStringOrNull('class') ?? parser.getStringOrNull('type'),
 
-          probability: parser.getDouble('probability', defaults: 0),
-          terrain: _parseTileTerrain(parser),
-          image: _parseTiledImage(parser),
-          imageRect: _parseTileImageRect(parser),
-          objectGroup:
-              parser.getSingleChildOrNullAs('objectgroup', Layer.parse),
-          animation: parser.formatSpecificParsing(
-            (json) => json.getChildrenAs('animation', Frame.parse),
-            (xml) =>
-                xml
-                    .getSingleChildOrNull('animation')
-                    ?.getChildrenAs('frame', Frame.parse) ??
-                [],
-          ),
-          properties: parser.getProperties(),
-        );
+        probability: parser.getDouble('probability', defaults: 0),
+        terrain: _parseTileTerrain(parser),
+        image: _parseTiledImage(parser),
+        imageRect: _parseTileImageRect(parser),
+        objectGroup: parser.getSingleChildOrNullAs('objectgroup', Layer.parse),
+        animation: parser.formatSpecificParsing(
+          (json) => json.getChildrenAs('animation', Frame.parse),
+          (xml) =>
+              xml
+                  .getSingleChildOrNull('animation')
+                  ?.getChildrenAs('frame', Frame.parse) ??
+              [],
+        ),
+        properties: parser.getProperties(),
+      );
 }
 
 List<int?> _parseTileTerrain(Parser parser) {

@@ -10,8 +10,8 @@ void main() {
     return File('./test/fixtures/complexmap_infinite.tmx')
         .readAsString()
         .then((xml) {
-      complexMapInfinite = TileMapParser.parseTmx(xml);
-    });
+          complexMapInfinite = TileMapParser.parseTmx(xml);
+        });
   });
 
   group('Layer.tiles Json', () {

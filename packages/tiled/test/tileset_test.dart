@@ -28,10 +28,10 @@ void main() {
       return File('./test/fixtures/map_with_spacing_margin.tmx')
           .readAsString()
           .then((xml) {
-        final xmlRoot = XmlDocument.parse(xml).rootElement;
-        final tilesetXml = xmlRoot.findAllElements('tileset').first;
-        tileset = Tileset.parse(XmlParser(tilesetXml));
-      });
+            final xmlRoot = XmlDocument.parse(xml).rootElement;
+            final tilesetXml = xmlRoot.findAllElements('tileset').first;
+            tileset = Tileset.parse(XmlParser(tilesetXml));
+          });
     });
     test('spacing = 1', () => expect(tileset.spacing, equals(1)));
     test('margin = 2', () => expect(tileset.margin, equals(2)));
@@ -43,9 +43,9 @@ void main() {
       return File('./test/fixtures/map_with_tile_collision.tsx')
           .readAsString()
           .then((xml) {
-        final tilesetXml = XmlDocument.parse(xml).rootElement;
-        tileset = Tileset.parse(XmlParser(tilesetXml));
-      });
+            final tilesetXml = XmlDocument.parse(xml).rootElement;
+            tileset = Tileset.parse(XmlParser(tilesetXml));
+          });
     });
     test(
       'non-null first objectgroup',

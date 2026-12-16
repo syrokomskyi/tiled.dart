@@ -70,19 +70,20 @@ class Text {
   });
 
   Text.parse(Parser parser)
-      : this(
-          fontFamily: parser.getString('fontfamily', defaults: 'sans-serif'),
-          pixelSize: parser.getInt('pixelsize', defaults: 16),
-          color: parser.getString('color', defaults: '#000000'),
-          text: parser.getInnerTextOrNull() ??
-              parser.getString('text', defaults: ''),
-          hAlign: parser.getHAlign('halign', defaults: HAlign.left),
-          vAlign: parser.getVAlign('valign', defaults: VAlign.top),
-          bold: parser.getBool('bold', defaults: false),
-          italic: parser.getBool('italic', defaults: false),
-          underline: parser.getBool('underline', defaults: false),
-          strikeout: parser.getBool('strikeout', defaults: false),
-          kerning: parser.getBool('kerning', defaults: true),
-          wrap: parser.getBool('wrap', defaults: false),
-        );
+    : this(
+        fontFamily: parser.getString('fontfamily', defaults: 'sans-serif'),
+        pixelSize: parser.getInt('pixelsize', defaults: 16),
+        color: parser.getString('color', defaults: '#000000'),
+        text:
+            parser.getInnerTextOrNull() ??
+            parser.getString('text', defaults: ''),
+        hAlign: parser.getHAlign('halign', defaults: HAlign.left),
+        vAlign: parser.getVAlign('valign', defaults: VAlign.top),
+        bold: parser.getBool('bold', defaults: false),
+        italic: parser.getBool('italic', defaults: false),
+        underline: parser.getBool('underline', defaults: false),
+        strikeout: parser.getBool('strikeout', defaults: false),
+        kerning: parser.getBool('kerning', defaults: true),
+        wrap: parser.getBool('wrap', defaults: false),
+      );
 }

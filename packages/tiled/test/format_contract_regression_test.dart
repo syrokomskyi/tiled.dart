@@ -205,8 +205,11 @@ void main() {
     test('parses direct wangtile children and preserves wangid indexes', () {
       final xml = File('./test/fixtures/isometric_grass_and_water.tmx')
           .readAsStringSync();
-      final wangSet =
-          TileMapParser.parseTmx(xml).tilesets.single.wangSets.single;
+      final wangSet = TileMapParser.parseTmx(xml)
+          .tilesets
+          .single
+          .wangSets
+          .single;
 
       expect(wangSet.wangTiles, hasLength(24));
       expect(wangSet.wangTiles.first.tileId, 0);
@@ -258,8 +261,8 @@ void main() {
 
   group('tile image rectangles', () {
     test('property-bearing atlas tiles keep their generated rectangle', () {
-      final xml =
-          File('./test/fixtures/tileid_over_tilecount.tsx').readAsStringSync();
+      final xml = File('./test/fixtures/tileid_over_tilecount.tsx')
+          .readAsStringSync();
       final tileset = Tileset.parse(
         XmlParser(XmlDocument.parse(xml).rootElement),
       );

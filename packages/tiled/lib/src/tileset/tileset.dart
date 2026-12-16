@@ -96,14 +96,14 @@ class Tileset {
     this.transparentColor,
     this.type = TilesetType.tileset,
   }) : tiles = _generateTiles(
-          tiles,
-          tileCount ?? 0,
-          columns,
-          tileWidth,
-          tileHeight,
-          margin,
-          spacing,
-        ) {
+         tiles,
+         tileCount ?? 0,
+         columns,
+         tileWidth,
+         tileHeight,
+         margin,
+         spacing,
+       ) {
     tileCount = this.tiles.length;
   }
 
@@ -128,8 +128,10 @@ class Tileset {
 
     final image = _parseTiledImage(parser);
     final grid = parser.getSingleChildOrNullAs('grid', Grid.parse);
-    final tileOffset =
-        parser.getSingleChildOrNullAs('tileoffset', TileOffset.parse);
+    final tileOffset = parser.getSingleChildOrNullAs(
+      'tileoffset',
+      TileOffset.parse,
+    );
     final properties = parser.getProperties();
     final terrains = parser.formatSpecificParsing(
       (json) => json.getChildrenAs('terrains', Terrain.parse),
