@@ -4,6 +4,12 @@ All notable changes to this project are documented here. Entries are grouped by 
 
 ## Unreleased
 
+### Changed
+
+- Raised the minimum Dart SDK constraint to `>=3.14.0 <4.0.0` for the current runtime dependency line.
+- Updated runtime dependency constraints to the maximum resolvable line: `collection` `^1.19.1`, `meta` `^1.19.0`.
+- Updated development dependency constraints: `dartdoc` `^10.0.0`, `flame_lint` `^1.4.4`.
+
 ## 1.0.0
 
 ### Breaking

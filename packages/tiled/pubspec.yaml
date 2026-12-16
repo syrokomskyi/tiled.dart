@@ -4,18 +4,18 @@ description: A Dart Tiled library. Parse your TMX files into useful representati
 homepage: https://github.com/flame-engine/tiled.dart
 
 environment:
-  sdk: ">=3.0.0 <4.0.0"
+  sdk: ">=3.14.0 <4.0.0"
 
 dependencies:
   archive: ^4.7.1
-  collection: ^1.16.0
+  collection: ^1.19.1
   flutter:
     sdk: flutter
-  meta: ^1.7.0
+  meta: ^1.19.0
   xml: ^7.2.0
 
 dev_dependencies:
-  dartdoc: ^9.0.11
-  flame_lint: ^1.1.2
+  dartdoc: ^10.0.0
+  flame_lint: ^1.4.4
   flutter_test:
     sdk: flutter
