@@ -1,5 +1,7 @@
 # Tiled Dart
 
+> **Portfolio status:** this checkout is the `syrokomskyi` fork of upstream [`flame-engine/tiled.dart`](https://github.com/flame-engine/tiled.dart). It remains an experimental upstream-contribution workspace, not the fleet's controlled Tiled parser. The controlled pure-Dart parser product in this fleet is [`dart_tiledmap`](https://github.com/syrokomskyi/dart_tiledmap); upstream `tiled` is active and Dart-only in current releases, so new investment here must be justified as narrow upstream contribution rather than silent parallel product development.
+
 [![Pub](https://img.shields.io/pub/v/tiled.svg?style=popout)](https://pub.dartlang.org/packages/tiled) ![cicd](https://github.com/flame-engine/tiled.dart/workflows/cicd/badge.svg?branch=main&event=push) [![Discord](https://img.shields.io/discord/509714518008528896.svg)](https://discord.gg/pxrBmy4)
 
 A Dart library for parsing maps produced by the Tiled map editor.
